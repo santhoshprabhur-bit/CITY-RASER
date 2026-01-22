@@ -1,8 +1,8 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import GameCanvas from './components/GameCanvas';
-import { GameState, PlayerCarType } from './types';
-import { getAICommentary } from './services/geminiService';
+import GameCanvas from './components/GameCanvas.tsx';
+import { GameState, PlayerCarType } from './types.ts';
+import { getAICommentary } from './services/geminiService.ts';
 import { Trophy, Play, Zap, CarFront, Gauge, Pause, ChevronLeft, ChevronRight, Cpu, CheckCircle } from 'lucide-react';
 
 const App: React.FC = () => {
@@ -100,9 +100,7 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-6 relative z-10 select-none overflow-y-auto">
-      
       <div className="flex flex-col items-center gap-6 w-full max-w-[1200px]">
-        
         <div className="text-center space-y-1 mb-2">
           <div className="flex items-center justify-center gap-2 mb-[-5px]">
             <div className="h-[1px] w-16 bg-gradient-to-r from-transparent to-orange-500"></div>
@@ -115,7 +113,6 @@ const App: React.FC = () => {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 items-stretch w-full justify-center">
-          
           <div className="hidden lg:flex flex-col gap-4 w-64 justify-center">
             <div className="glass-panel p-6 rounded-[2rem] border-l-4 border-l-orange-500 space-y-2 transform hover:scale-105 transition-transform">
               <div className="flex items-center justify-between text-orange-400 text-[10px] font-bold uppercase tracking-widest">

@@ -1,7 +1,7 @@
 
 import React, { useEffect, useRef, useCallback } from 'react';
 import * as THREE from 'three';
-import { GameState, Enemy, VehicleType, PlayerCarType } from '../types';
+import { GameState, Enemy, VehicleType, PlayerCarType } from '../types.ts';
 
 interface GameCanvasProps {
   gameState: GameState;
@@ -112,7 +112,7 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
     t2.position.set(chassisWidth/3, 0.65, chassisLength/2);
     group.add(t2);
 
-    // Headlights (For player and general detail)
+    // Headlights
     const h1 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.2, 0.1), matHead);
     h1.position.set(-chassisWidth/3, 0.65, -chassisLength/2);
     group.add(h1);
@@ -121,7 +121,6 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
     group.add(h2);
 
     if (isPlayer) {
-      // Add headlight beams for player
       const beamGeo = new THREE.ConeGeometry(3, 30, 16);
       const beamMat = new THREE.MeshBasicMaterial({ color: 0xffffaa, transparent: true, opacity: 0.1 });
       const beam1 = new THREE.Mesh(beamGeo, beamMat);
@@ -150,7 +149,6 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
       seg.add(asphalt);
 
       const whiteMat = new THREE.MeshBasicMaterial({ color: 0x888888 });
-      const glowMat = new THREE.MeshBasicMaterial({ color: 0xff00ff }); // Synthwave vibe line
 
       const lineLeft = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 100), whiteMat);
       lineLeft.rotation.x = -Math.PI / 2;
@@ -162,7 +160,6 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
       lineRight.position.set(14, 0, 0);
       seg.add(lineRight);
 
-      // Dashed lane lines
       for (let i = -50; i < 50; i += 15) {
         const d1 = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 8), whiteMat);
         d1.rotation.x = -Math.PI / 2;
@@ -261,7 +258,6 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
     const isBrk = keysPressed.current['ArrowDown'] || keysPressed.current['KeyS'] || keysPressed.current['NAV_BRAKE'];
     const p = playerLogic.current;
 
-    // Acceleration Logic
     if (isAcc) currentWorldSpeedRef.current += WORLD_ACCEL_RATE;
     else if (isBrk) currentWorldSpeedRef.current -= WORLD_BRAKE_RATE;
     else {
@@ -270,13 +266,11 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
     }
     currentWorldSpeedRef.current = Math.max(0, Math.min(WORLD_MAX_SPEED, currentWorldSpeedRef.current));
     
-    // Z-Position Feedback
     let targetZ = PLAYER_Z_BASE;
     if (isAcc) targetZ = PLAYER_Z_FRONT;
     if (isBrk) targetZ = PLAYER_Z_BACK;
     p.z += (targetZ - p.z) * 0.1;
 
-    // Lateral Steering
     const isL = keysPressed.current['ArrowLeft'] || keysPressed.current['KeyA'] || keysPressed.current['NAV_LEFT'];
     const isR = keysPressed.current['ArrowRight'] || keysPressed.current['KeyD'] || keysPressed.current['NAV_RIGHT'];
     if (isL) p.velX -= LATERAL_ACCEL;
@@ -285,13 +279,11 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
     p.velX = Math.max(-MAX_LATERAL_VEL, Math.min(MAX_LATERAL_VEL, p.velX));
     p.x += p.velX;
 
-    // Wall Hit
     if (Math.abs(p.x) > 12) { p.x = Math.sign(p.x) * 12; p.velX *= -0.5; shakeRef.current = 3; }
 
     onVelocityChange(p.velX * 6.5);
     onSpeedUpdate(Math.floor(currentWorldSpeedRef.current * 85));
 
-    // Road Loop
     if (roadMeshesRef.current) {
       roadMeshesRef.current.children.forEach(seg => {
         seg.position.z += currentWorldSpeedRef.current;
@@ -303,7 +295,6 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
     if (Math.floor(scoreRef.current) % 10 === 0) onScoreUpdate(Math.floor(scoreRef.current));
     if (scoreRef.current >= RACE_DISTANCE) onWin(Math.floor(scoreRef.current), overtakeRef.current);
 
-    // AI Management
     if (Math.random() < 0.05 && enemiesRef.current.length < 10) {
       const activeChasers = enemiesRef.current.filter(e => e.behavior === 'chaser').length;
       const behavior = activeChasers < 2 ? 'chaser' : 'normal';
@@ -324,28 +315,24 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
     }
 
     enemiesRef.current = enemiesRef.current.filter(e => {
-      // Logic: distance closes based on relative speeds
       e.y += (currentWorldSpeedRef.current - e.speed);
       
       const m = enemyMeshesRef.current.get(e);
       if (m) {
         if (e.behavior === 'chaser' && e.y < p.z) {
           const dx = p.x - e.x;
-          // Smarter chasing: try to block the player's path
           if (Math.abs(dx) > 0.2) e.x += Math.sign(dx) * 0.14;
           m.rotation.y = THREE.MathUtils.lerp(m.rotation.y, (p.x - e.x) * 0.08, 0.1);
         }
         m.position.set(e.x, 0, e.y);
       }
 
-      // Overtake Logic
       if (!e.overtaken && e.y > p.z + 5) {
         e.overtaken = true;
         overtakeRef.current++;
         onOvertake(overtakeRef.current);
       }
 
-      // Collision Check
       const dx = Math.abs(e.x - p.x);
       const dz = Math.abs(e.y - p.z);
       if (dx < 2.2 && dz < 4.2) {
@@ -362,7 +349,6 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
       return true;
     });
 
-    // Dynamic Camera FOV based on speed
     if (cameraRef.current) {
       cameraRef.current.fov = 65 + (currentWorldSpeedRef.current * 6);
       cameraRef.current.updateProjectionMatrix();
@@ -378,7 +364,7 @@ const GameCanvas: React.FC<GameCanvasProps> = ({
     if (scene && camera && renderer && pMesh) {
       pMesh.position.set(playerLogic.current.x, 0, playerLogic.current.z);
       pMesh.rotation.y = -playerLogic.current.velX * 0.12;
-      pMesh.rotation.z = -playerLogic.current.velX * 0.05; // Body roll
+      pMesh.rotation.z = -playerLogic.current.velX * 0.05;
       
       if (shakeRef.current > 0) {
         camera.position.x += (Math.random() - 0.5) * shakeRef.current * 0.18;
