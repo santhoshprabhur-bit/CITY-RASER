@@ -1,9 +1,6 @@
 
 import { GoogleGenAI } from "@google/genai";
 
-// Initialize the Gemini API client using the provided environment variable
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-
 // A collection of snarky, high-energy fallbacks for when the AI is unavailable
 const fallbacks = [
   "Incredible driving! You own these streets.",
@@ -36,6 +33,9 @@ export const getAICommentary = async (score: number, reason: string, attempt: nu
   const maxRetries = 2; // Maximum number of retries for rate limits
   
   try {
+    // Create instance inside the function as per guidelines to avoid top-level process.env access issues
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: `You are a snarky, high-energy racing announcer for an 80s synthwave endless driver game called Neon Velocity. 
