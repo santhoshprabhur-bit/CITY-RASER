@@ -4,21 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CITY RASER: NEON OVERDRIVE 3D</title>
+    <title>CITY RASER: COASTAL OVERDRIVE</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --neon-pink: #ff00ff;
-            --neon-cyan: #00ffff;
-            --neon-purple: #bc13fe;
-            --deep-void: #020205;
+            --sky-blue: #87CEEB;
+            --sun-yellow: #FFD700;
+            --road-grey: #e2e8f0;
+            --day-void: #f8fafc;
         }
         body {
             margin: 0;
             padding: 0;
-            background-color: var(--deep-void);
-            color: #ffffff;
+            background-color: var(--day-void);
+            color: #1e293b;
             font-family: 'Inter', sans-serif;
             overflow: hidden;
             height: 100vh;
@@ -27,42 +27,40 @@
             font-family: 'Orbitron', sans-serif;
         }
         
-        .cyber-grid {
+        .day-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background-image: 
-                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
-                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            background-size: 100% 2px, 3px 100%;
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 40%),
+                linear-gradient(to bottom, var(--sky-blue) 0%, transparent 100%);
             pointer-events: none;
             z-index: 1;
         }
 
         .glass-panel {
-            background: rgba(10, 10, 20, 0.7);
+            background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
         }
 
-        .scanline {
+        .heat-haze {
             width: 100%;
-            height: 100px;
+            height: 100%;
             z-index: 2;
-            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255,255,255,0.02) 50%, rgba(0,0,0,0) 100%);
-            opacity: 0.1;
+            opacity: 0.05;
             position: absolute;
-            bottom: 100%;
             pointer-events: none;
-            animation: scanline 6s linear infinite;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="3" stitchTiles="stitch" /></filter><rect width="100" height="100" filter="url(%23noise)" /></svg>');
+            animation: haze 8s linear infinite;
         }
 
-        @keyframes scanline {
-            0% { bottom: 100%; }
-            100% { bottom: -100px; }
+        @keyframes haze {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50px); }
         }
     </style>
 <script>
@@ -83,8 +81,8 @@
 </script>
 </head>
 <body>
-    <div class="cyber-grid"></div>
-    <div class="scanline"></div>
+    <div class="day-overlay"></div>
+    <div class="heat-haze"></div>
     <div id="root"></div>
     <script type="module" src="index.tsx"></script>
 </body>

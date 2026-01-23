@@ -3,13 +3,13 @@ export enum GameState {
   START = 'START',
   PLAYING = 'PLAYING',
   PAUSED = 'PAUSED',
+  LEVEL_CLEAR = 'LEVEL_CLEAR',
   GAMEOVER = 'GAMEOVER',
   WIN = 'WIN'
 }
 
 export enum VehicleType {
   CAR = 'CAR',
-  TRUCK = 'TRUCK',
   BIKE = 'BIKE'
 }
 

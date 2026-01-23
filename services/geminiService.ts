@@ -3,21 +3,22 @@ import { GoogleGenAI } from "@google/genai";
 
 // A collection of snarky, high-energy fallbacks for when the AI is unavailable
 const fallbacks = [
-  "Incredible driving! You own these streets.",
-  "Try using the brakes next time... oh wait, you don't have any.",
-  "That car looked expensive. Emphasis on 'looked'.",
-  "The sidewalk is not a lane, pilot.",
-  "Engine status: Liquid. Skill status: Missing.",
-  "You're driving like you have a death wish and a zero balance.",
-  "Masterful evasion. The grid respects you today.",
-  "Another one bites the asphalt. Restarting simulation.",
-  "I've seen better driving from a broken toaster.",
-  "System report: Pilot error. Solution: New pilot.",
-  "You call that racing? I call that a parking violation.",
-  "High score achieved. Pride level: Critical.",
-  "Visual sensors indicate... you are terrible at this.",
-  "Speed limit ignored. Skill limit reached.",
-  "The road is for cars, the wall is for posters. You are now a poster."
+  "Incredible driving! The sun is shining on you today.",
+  "Try watching the road, not the beach!",
+  "That car looked shiny. Emphasis on 'looked'.",
+  "The sidewalk is not a shortcut, pilot.",
+  "Engine status: Overheated. Skill status: Missing.",
+  "Driving like you're late for a vacation you can't afford.",
+  "Masterful evasion. The coastal patrol respects you.",
+  "Another one totals in broad daylight. Restarting simulation.",
+  "I've seen better driving from a distracted tourist.",
+  "System report: Sun glare? No, just bad driving.",
+  "You call that a merge? I call that a road hazard.",
+  "High score achieved. Sunblock level: Insufficient.",
+  "Visual sensors indicate... you're a menace to traffic.",
+  "Speed limit ignored. Coastal laws broken.",
+  "The ocean is over there, the wall is right here. You chose the wall.",
+  "Level cleared? I call it a lucky escape from a fender bender."
 ];
 
 /**
@@ -38,9 +39,10 @@ export const getAICommentary = async (score: number, reason: string, attempt: nu
     
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
-      contents: `You are a snarky, high-energy racing announcer for an 80s synthwave endless driver game called Neon Velocity. 
-      The player just ${reason}. Their score was ${score}. 
-      Give a short, one-sentence punchy comment. If they crashed, roast them a little. If they did well, give them some street cred.
+      contents: `You are a snarky, high-energy racing announcer for a bright, sunny coastal endless driver game called City Raser. 
+      The player just ${reason}. Their total score was ${score}. 
+      Give a short, one-sentence punchy comment. If they cleared a level, congratulate them with a hint of sarcasm about the next level being harder. 
+      If they crashed, roast them for failing a specific sector in broad daylight. If they won the whole game, be genuinely (but briefly) impressed.
       Keep it under 15 words.`,
       config: {
         temperature: 0.9,
